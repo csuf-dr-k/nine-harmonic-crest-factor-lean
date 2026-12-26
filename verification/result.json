@@ -1,0 +1,28 @@
+{
+  "result": "proved",
+  "first_verified_at": "2026-12-24T18:52:06+00:00",
+  "local_reverification_at": "2026-12-26T13:50:39+00:00",
+  "source_sha256": "2637c8c8a14d8c7ad524517d091bef0f18a47cef818d15178f809f318064862a",
+  "declarations": [
+    {
+      "file": "Research/Claim/Main.lean",
+      "name": "CFM.Nine.caseA",
+      "statement": "CFM.Nine.caseA : ∃ q,\n  CFM.Nine.InBox q ∧\n    CFM.Nine.TightBox q ∧\n      CFM.Nine.IsZero q ∧\n        (∀ (r : CFM.Nine.Point), CFM.Nine.InBox r ∧ CFM.Nine.IsZero r → r = q) ∧\n          (∀ (x : ℝ), |CFM.Nine.waveOf q.c q.s x| ≤ q.m) ∧\n            CFM.Nine.optimalPeak = q.m / √18 ∧\n              CFM.Nine.optimalCrestFactor = 2 * (q.m / √18) ∧\n                (∃ φ, CFM.Nine.peak φ = q.m / √18) ∧\n                  ∀ (φ : Fin 9 → ℝ),\n                    (∃ t ∈ Set.Icc 0 1, |CFM.Nine.unitWave φ t| = CFM.Nine.peak φ) ∧\n                      q.m / √18 ≤ CFM.Nine.peak φ ∧\n                        (CFM.Nine.peak φ = q.m / √18 ↔ CFM.Nine.Orbit q (CFM.Nine.rel φ)) ∧\n                          CFM.Nine.rms φ = 1 / 2 ∧ CFM.Nine.crestFactor φ = 2 * CFM.Nine.peak φ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "Research/Claim/Main.lean",
+      "name": "CFM.Nine.optimal_decimals",
+      "statement": "CFM.Nine.optimal_decimals : (0.6980704499 < CFM.Nine.optimalPeak ∧ CFM.Nine.optimalPeak < 0.6980704500) ∧\n  1.3961408998 < CFM.Nine.optimalCrestFactor ∧ CFM.Nine.optimalCrestFactor < 1.3961409000",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}
